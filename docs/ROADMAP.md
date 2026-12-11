@@ -4,15 +4,15 @@
 
 ---
 
-## Resumen de Hitos del MVP (6 Semanas / 5 Fases)
+## Resumen de Hitos del MVP (5 Fases)
 
-| Fase | Nombre | Duración estimada | Entregable demostrable clave |
-| :--- | :--- | :--- | :--- |
-| **Fase 0** | Cimientos, Monorepo y Docker | Semana 1 (Días 1–3) | `docker compose up` sano + `schema.prisma` + `seed.ts` + `@luna/shared` compilando |
-| **Fase 1** | Identidad, Workspaces y DMs Privados | Semana 1–2 | RF-01, RF-02, RF-03 completos vía API REST + Mailpit + matriz RBAC/ABAC probada |
-| **Fase 2** | Motor Tiempo Real `< 1s`, Búsqueda y QA `>= 80%` | Semana 2–3 | RF-04 y RF-05 completos + `sim:chat` (`p99 < 1s`, reconexión offline) + cobertura `>= 80%` |
-| **Fase 3** | Clientes Web, Escritorio (Electron) y Móvil (Expo) | Semana 4–5 | 3 plataformas conectadas con 1 sola cuenta, sincronizadas `< 1s` y cola offline activa |
-| **Fase 4** | Despliegue Público y Validación Final MVP | Semana 6 | Entorno público HTTPS/WSS (Caddy) + instaladores Desktop + build Android + `verify-mvp.sh` |
+| Fase | Nombre | Entregable demostrable clave |
+| :--- | :--- | :--- |
+| **Fase 0** | Cimientos, Monorepo y Docker | `docker compose up` sano + `schema.prisma` + `seed.ts` + `@luna/shared` compilando |
+| **Fase 1** | Identidad, Workspaces y DMs Privados | RF-01, RF-02, RF-03 completos vía API REST + Mailpit + matriz RBAC/ABAC probada |
+| **Fase 2** | Motor Tiempo Real `< 1s`, Búsqueda y QA `>= 80%` | RF-04 y RF-05 completos + `sim:chat` (`p99 < 1s`, reconexión offline) + cobertura `>= 80%` |
+| **Fase 3** | Clientes Web, Escritorio (Electron) y Móvil (Expo) | 3 plataformas conectadas con 1 sola cuenta, sincronizadas `< 1s` y cola offline activa |
+| **Fase 4** | Despliegue Público y Validación Final MVP | Entorno público HTTPS/WSS (Caddy) + instaladores Desktop + build Android + `verify-mvp.sh` |
 
 ---
 
