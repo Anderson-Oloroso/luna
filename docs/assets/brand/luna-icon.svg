@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="lunaGradIcon" x1="20%" y1="85%" x2="85%" y2="15%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="55%" stop-color="#4F8CF6"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="dotGradIcon" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0F172A"/>
+  <g transform="translate(-8, 28) scale(0.51)">
+    <path d="M 520 228
+             C 386 244, 314 362, 344 486
+             C 356 534, 378 564, 366 598
+             C 356 624, 372 642, 404 634
+             C 442 624, 466 610, 496 618
+             C 586 640, 678 594, 718 506
+             C 726 488, 708 478, 694 490
+             C 626 544, 520 536, 468 462
+             C 418 392, 434 294, 526 246
+             C 542 238, 536 226, 520 228 Z"
+          fill="url(#lunaGradIcon)"/>
+    <circle cx="628" cy="364" r="42" fill="url(#dotGradIcon)"/>
+  </g>
+</svg>
