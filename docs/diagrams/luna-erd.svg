@@ -1,0 +1,716 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1200" width="1840" height="1200" role="img" aria-labelledby="luna-erd-title luna-erd-desc">
+  <title id="luna-erd-title">Modelo de Datos PostgreSQL 16 (ERD) — luna</title>
+  <desc id="luna-erd-desc">Diagrama entidad-relación normalizado de luna con 11 tablas en PostgreSQL 16, restricciones únicas compuestas UQ1 a UQ6, políticas ON DELETE CASCADE y RESTRICT, relación User a MessageMention e índice GIN Full-Text Search.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#0F172A" opacity="0.08"/>
+    </pattern>
+    <linearGradient id="lunaGrad" x1="20%" y1="85%" x2="85%" y2="15%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <marker id="one-muted" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto">
+      <line x1="5" y1="1" x2="5" y2="9" stroke="#64748B" stroke-width="1.4"/>
+    </marker>
+    <marker id="many-muted" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+      <path d="M 1,5 L 11,1 M 1,5 L 11,5 M 1,5 L 11,9" fill="none" stroke="#64748B" stroke-width="1.3"/>
+    </marker>
+    <marker id="one-restrict" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto">
+      <line x1="5" y1="1" x2="5" y2="9" stroke="#DC2626" stroke-width="1.4"/>
+    </marker>
+    <marker id="many-restrict" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+      <path d="M 1,5 L 11,1 M 1,5 L 11,5 M 1,5 L 11,9" fill="none" stroke="#DC2626" stroke-width="1.3"/>
+    </marker>
+    <marker id="one-accent" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto">
+      <line x1="5" y1="1" x2="5" y2="9" stroke="#6366F1" stroke-width="1.4"/>
+    </marker>
+    <marker id="many-accent" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+      <path d="M 1,5 L 11,1 M 1,5 L 11,5 M 1,5 L 11,9" fill="none" stroke="#6366F1" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <g id="background">
+    <rect width="1840" height="1200" fill="#F8FAFC"/>
+    <rect width="1840" height="1200" fill="url(#dots)"/>
+  </g>
+  <g id="header">
+    <rect x="32" y="24" width="48" height="48" rx="12" fill="#0F172A"/>
+    <g transform="translate(31, 27) scale(0.048)">
+      <path d="M 520 228 C 386 244, 314 362, 344 486 C 356 534, 378 564, 366 598 C 356 624, 372 642, 404 634 C 442 624, 466 610, 496 618 C 586 640, 678 594, 718 506 C 726 488, 708 478, 694 490 C 626 544, 520 536, 468 462 C 418 392, 434 294, 526 246 C 542 238, 536 226, 520 228 Z" fill="url(#lunaGrad)"/>
+      <circle cx="628" cy="364" r="42" fill="#38BDF8"/>
+    </g>
+    <text x="96" y="46" fill="#0F172A" font-size="20" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">luna — Diagrama Entidad-Relación (PostgreSQL 16 + Prisma ORM)</text>
+    <text x="96" y="66" fill="#475569" font-size="11" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">SSOT: docs/ARCHITECTURE.md §3 · docs/IA_CONTENT.md §4 · 11 tablas · 16 relaciones FK · UQ1–UQ6</text>
+    <rect x="1476" y="24" width="332" height="48" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <circle cx="1494" cy="40" r="4" fill="#059669"/>
+    <text x="1506" y="44" fill="#0F172A" font-size="10.5" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Esquema Verificado · PostgreSQL 16</text>
+    <text x="1506" y="60" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">GIN FTS · Idempotencia INV-06 · DM INV-02</text>
+    <line x1="32" y1="92" x2="1808" y2="92" stroke="#CBD5E1" stroke-width="1"/>
+  </g>
+  <g id="connectors">
+    <path id="fk-user-refresh" d="M 428,160 H 384 Q 376,160 376,168 V 176 Q 376,184 368,184 H 328" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <path id="fk-user-pwreset" d="M 428,200 H 360 Q 352,200 352,208 V 456 Q 352,464 344,464 H 328" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <path id="fk-user-wsmember" d="M 736,160 H 852 Q 860,160 860,168 V 200 Q 860,208 868,208 H 908" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <path id="fk-user-wsinvite" d="M 736,192 H 828 Q 836,192 836,200 V 404 Q 836,412 844,412 H 908" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <path id="fk-user-convpart" d="M 736,224 H 804 Q 812,224 812,232 V 772 Q 812,780 820,780 H 908" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <path id="fk-user-message" d="M 736,256 H 780 Q 788,256 788,264 V 892 Q 788,900 796,900 H 1324 Q 1332,900 1332,892 V 764 Q 1332,756 1340,756 H 1360" fill="none" stroke="#DC2626" stroke-width="1.4" marker-start="url(#one-restrict)" marker-end="url(#many-restrict)"/>
+    <path id="fk-user-reaction" d="M 580,412 V 476" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <path id="fk-user-mention" d="M 736,288 H 756 Q 764,288 764,296 V 796 Q 764,804 756,804 H 736" fill="none" stroke="#6366F1" stroke-width="1.5" marker-start="url(#one-accent)" marker-end="url(#many-accent)"/>
+    <path id="fk-ws-member" d="M 1360,152 H 1300 Q 1292,152 1292,160 V 176 Q 1292,184 1284,184 H 1244" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <path id="fk-ws-invite" d="M 1360,184 H 1324 Q 1316,184 1316,192 V 380 Q 1316,388 1308,388 H 1244" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <path id="fk-ws-conv" d="M 1532,292 V 348" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <path id="fk-conv-part" d="M 1360,392 H 1276 Q 1268,392 1268,400 V 748 Q 1268,756 1260,756 H 1244" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <path id="fk-conv-msg" d="M 1532,612 V 664" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <path id="fk-msg-thread" d="M 1704,708 H 1732 Q 1740,708 1740,716 V 772 Q 1740,780 1732,780 H 1704" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <path id="fk-msg-reaction" d="M 1360,696 H 1300 Q 1292,696 1292,688 V 660 Q 1292,652 1284,652 H 1276 a 8,8 0 0,0 -16,0 H 892 Q 884,652 884,644 V 552 Q 884,544 876,544 H 844 a 8,8 0 0,0 -16,0 H 820 a 8,8 0 0,0 -16,0 H 796 a 8,8 0 0,0 -16,0 H 772 a 8,8 0 0,0 -16,0 H 736" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <path id="fk-msg-mention" d="M 1360,724 H 1324 Q 1316,724 1316,732 V 872 Q 1316,880 1308,880 H 796 a 8,8 0 0,0 -16,0 H 588 Q 580,880 580,872 V 840" fill="none" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+  </g>
+  <g id="connector-labels">
+    <rect x="409" y="142" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="416" y="151" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="333" y="190" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="340" y="199" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="350" y="132" width="56" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="378" y="141" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+    <rect x="409" y="206" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="416" y="215" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="333" y="446" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="340" y="455" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="362" y="328" width="56" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="390" y="337" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+    <rect x="741" y="142" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="748" y="151" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="889" y="214" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="896" y="223" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="776" y="132" width="56" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="804" y="141" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+    <rect x="741" y="174" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="748" y="183" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="889" y="418" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="896" y="427" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="844" y="300" width="56" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="872" y="309" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+    <rect x="741" y="206" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="748" y="215" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="889" y="786" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="896" y="795" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="828" y="512" width="56" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="856" y="521" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+    <rect x="741" y="238" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="748" y="247" fill="#DC2626" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="1341" y="762" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1348" y="771" fill="#DC2626" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="1000" y="908" width="120" height="12" rx="2" fill="#F8FAFC" stroke="#DC2626" stroke-width="0.7"/>
+  <text x="1060" y="917" fill="#DC2626" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ON DELETE RESTRICT</text>
+    <rect x="561" y="418" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="568" y="427" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="561" y="458" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="568" y="467" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="590" y="438" width="56" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="618" y="447" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+    <rect x="741" y="270" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="748" y="279" fill="#6366F1" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="741" y="810" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="748" y="819" fill="#6366F1" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="688" y="676" width="56" height="12" rx="2" fill="#F8FAFC" stroke="#6366F1" stroke-width="0.7"/>
+  <text x="716" y="685" fill="#6366F1" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+    <rect x="1341" y="134" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1348" y="143" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="1249" y="190" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1256" y="199" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="1274" y="132" width="56" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1302" y="141" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+    <rect x="1341" y="190" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1348" y="199" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="1249" y="394" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1256" y="403" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="1252" y="284" width="56" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1280" y="293" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+    <rect x="1513" y="298" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1520" y="307" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="1513" y="330" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1520" y="339" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="1548" y="314" width="56" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1576" y="323" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+    <rect x="1341" y="374" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1348" y="383" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="1249" y="762" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1256" y="771" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="1280" y="512" width="56" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1308" y="521" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+    <rect x="1513" y="618" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1520" y="627" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="1513" y="646" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1520" y="655" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="1548" y="632" width="56" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1576" y="641" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+    <rect x="1709" y="690" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1716" y="699" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="1709" y="786" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1716" y="795" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="1746" y="738" width="84" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1788" y="747" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">HILO CASCADE</text>
+    <rect x="1341" y="678" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1348" y="687" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="741" y="526" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="748" y="535" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="1048" y="660" width="56" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1076" y="669" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+    <rect x="1341" y="730" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="1348" y="739" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <rect x="561" y="846" width="14" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="568" y="855" fill="#0F172A" font-size="8.5" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+    <rect x="636" y="860" width="56" height="12" rx="2" fill="#F8FAFC"/>
+  <text x="664" y="869" fill="#475569" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CASCADE</text>
+  </g>
+  <g id="tables">
+<g id="table-RefreshToken">
+  <rect x="32" y="116" width="296" height="248" rx="6" fill="#F8FAFC"/>
+  <rect x="32" y="116" width="296" height="248" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="32" y="116" width="296" height="32" rx="6" fill="#0F172A"/>
+  <rect x="32" y="132" width="296" height="16" fill="#0F172A"/>
+  <text x="44" y="136" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">RefreshToken</text>
+  <rect x="228" y="124" width="92" height="16" rx="2" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><text x="274.0" y="135" fill="#FFFFFF" font-size="7.5" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">AUTH / SESIÓN</text>
+  <line x1="33" y1="148" x2="327" y2="148" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="164" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">id</text>
+  <text x="318" y="163.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="66" y="153" width="24" height="14" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/><text x="78.0" y="163" fill="#92400E" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+  <rect x="33" y="172" width="294" height="24" fill="#F8FAFC"/>
+  <line x1="33" y1="172" x2="327" y2="172" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="188" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">userId</text>
+  <text x="318" y="187.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="94" y="177" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="106.0" y="187" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="122" y="177" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="134.0" y="187" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <line x1="33" y1="196" x2="327" y2="196" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="212" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">tokenHash</text>
+  <text x="318" y="211.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar (SHA-256)</text>
+  <rect x="115" y="201" width="24" height="14" rx="2" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.8"/><text x="127.0" y="211" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+  <rect x="33" y="220" width="294" height="24" fill="#F8FAFC"/>
+  <line x1="33" y1="220" x2="327" y2="220" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="236" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">familyId</text>
+  <text x="318" y="235.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar / uuid (anti-robo)</text>
+  <rect x="108" y="225" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="120.0" y="235" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <line x1="33" y1="244" x2="327" y2="244" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="260" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">deviceLabel</text>
+  <text x="318" y="259.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar?</text>
+  <rect x="33" y="268" width="294" height="24" fill="#F8FAFC"/>
+  <line x1="33" y1="268" x2="327" y2="268" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="284" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">expiresAt</text>
+  <text x="318" y="283.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <line x1="33" y1="292" x2="327" y2="292" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="308" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">revokedAt</text>
+  <text x="318" y="307.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz?</text>
+  <rect x="33" y="316" width="294" height="24" fill="#F8FAFC"/>
+  <line x1="33" y1="316" x2="327" y2="316" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="332" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">createdAt</text>
+  <text x="318" y="331.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <rect x="33" y="340" width="294" height="23" rx="5" fill="#F1F5F9"/>
+  <rect x="33" y="340" width="294" height="8" fill="#F1F5F9"/>
+  <line x1="33" y1="340" x2="327" y2="340" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="42" y="355" fill="#475569" font-size="8.5" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">IX: (userId), (familyId)</text>
+</g>
+<g id="table-PasswordResetToken">
+  <rect x="32" y="396" width="296" height="200" rx="6" fill="#F8FAFC"/>
+  <rect x="32" y="396" width="296" height="200" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="32" y="396" width="296" height="32" rx="6" fill="#0F172A"/>
+  <rect x="32" y="412" width="296" height="16" fill="#0F172A"/>
+  <text x="44" y="416" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">PasswordResetToken</text>
+  <rect x="232" y="404" width="88" height="16" rx="2" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><text x="276.0" y="415" fill="#FFFFFF" font-size="7.5" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">AUTH / RESET</text>
+  <line x1="33" y1="428" x2="327" y2="428" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="444" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">id</text>
+  <text x="318" y="443.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="66" y="433" width="24" height="14" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/><text x="78.0" y="443" fill="#92400E" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+  <rect x="33" y="452" width="294" height="24" fill="#F8FAFC"/>
+  <line x1="33" y1="452" x2="327" y2="452" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="468" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">userId</text>
+  <text x="318" y="467.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="94" y="457" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="106.0" y="467" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="122" y="457" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="134.0" y="467" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <line x1="33" y1="476" x2="327" y2="476" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="492" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">tokenHash</text>
+  <text x="318" y="491.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar</text>
+  <rect x="115" y="481" width="24" height="14" rx="2" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.8"/><text x="127.0" y="491" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+  <rect x="33" y="500" width="294" height="24" fill="#F8FAFC"/>
+  <line x1="33" y1="500" x2="327" y2="500" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="516" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">expiresAt</text>
+  <text x="318" y="515.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <line x1="33" y1="524" x2="327" y2="524" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="540" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">usedAt</text>
+  <text x="318" y="539.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz?</text>
+  <rect x="33" y="548" width="294" height="24" fill="#F8FAFC"/>
+  <line x1="33" y1="548" x2="327" y2="548" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="44" y="564" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">createdAt</text>
+  <text x="318" y="563.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <rect x="33" y="572" width="294" height="23" rx="5" fill="#F1F5F9"/>
+  <rect x="33" y="572" width="294" height="8" fill="#F1F5F9"/>
+  <line x1="33" y1="572" x2="327" y2="572" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="42" y="587" fill="#475569" font-size="8.5" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">IX: (userId)</text>
+</g>
+<g id="table-User">
+  <rect x="428" y="116" width="308" height="296" rx="6" fill="#F8FAFC"/>
+  <rect x="428" y="116" width="308" height="296" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="428" y="116" width="308" height="32" rx="6" fill="#0F172A"/>
+  <rect x="428" y="132" width="308" height="16" fill="#0F172A"/>
+  <text x="440" y="136" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">User</text>
+  <rect x="616" y="124" width="112" height="16" rx="2" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><text x="672.0" y="135" fill="#FFFFFF" font-size="7.5" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CORE / IDENTIDAD</text>
+  <line x1="429" y1="148" x2="735" y2="148" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="164" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">id</text>
+  <text x="726" y="163.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="462" y="153" width="24" height="14" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/><text x="474.0" y="163" fill="#92400E" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+  <rect x="429" y="172" width="306" height="24" fill="#F8FAFC"/>
+  <line x1="429" y1="172" x2="735" y2="172" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="188" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">email</text>
+  <text x="726" y="187.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar</text>
+  <rect x="483" y="177" width="24" height="14" rx="2" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.8"/><text x="495.0" y="187" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+  <line x1="429" y1="196" x2="735" y2="196" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="212" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">username</text>
+  <text x="726" y="211.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar</text>
+  <rect x="504" y="201" width="24" height="14" rx="2" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.8"/><text x="516.0" y="211" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+  <rect x="429" y="220" width="306" height="24" fill="#F8FAFC"/>
+  <line x1="429" y1="220" x2="735" y2="220" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="236" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">displayName</text>
+  <text x="726" y="235.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar</text>
+  <rect x="525" y="225" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="537.0" y="235" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <line x1="429" y1="244" x2="735" y2="244" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="260" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">passwordHash</text>
+  <text x="726" y="259.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar (Argon2id)</text>
+  <rect x="429" y="268" width="306" height="24" fill="#F8FAFC"/>
+  <line x1="429" y1="268" x2="735" y2="268" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="284" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">avatarUrl</text>
+  <text x="726" y="283.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar?</text>
+  <line x1="429" y1="292" x2="735" y2="292" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="308" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">status</text>
+  <text x="726" y="307.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">UserStatus</text>
+  <rect x="429" y="316" width="306" height="24" fill="#F8FAFC"/>
+  <line x1="429" y1="316" x2="735" y2="316" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="332" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">lastSeenAt</text>
+  <text x="726" y="331.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz?</text>
+  <line x1="429" y1="340" x2="735" y2="340" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="356" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">createdAt</text>
+  <text x="726" y="355.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <rect x="429" y="364" width="306" height="24" fill="#F8FAFC"/>
+  <line x1="429" y1="364" x2="735" y2="364" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="380" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">updatedAt</text>
+  <text x="726" y="379.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <rect x="429" y="388" width="306" height="23" rx="5" fill="#F1F5F9"/>
+  <rect x="429" y="388" width="306" height="8" fill="#F1F5F9"/>
+  <line x1="429" y1="388" x2="735" y2="388" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="438" y="403" fill="#475569" font-size="8.5" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">IX: (displayName)</text>
+</g>
+<g id="table-MessageReaction">
+  <rect x="428" y="476" width="308" height="176" rx="6" fill="#F8FAFC"/>
+  <rect x="428" y="476" width="308" height="176" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="428" y="476" width="308" height="32" rx="6" fill="#6366F1"/>
+  <rect x="428" y="492" width="308" height="16" fill="#6366F1"/>
+  <text x="440" y="496" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">MessageReaction</text>
+  <rect x="652" y="484" width="76" height="16" rx="2" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><text x="690.0" y="495" fill="#FFFFFF" font-size="7.5" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MENSAJERÍA</text>
+  <line x1="429" y1="508" x2="735" y2="508" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="524" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">id</text>
+  <text x="726" y="523.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="462" y="513" width="24" height="14" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/><text x="474.0" y="523" fill="#92400E" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+  <rect x="429" y="532" width="306" height="24" fill="#F8FAFC"/>
+  <line x1="429" y1="532" x2="735" y2="532" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="548" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">messageId</text>
+  <text x="726" y="547.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="511" y="537" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="523.0" y="547" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="539" y="537" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="555.0" y="547" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ5</text>
+  <rect x="575" y="537" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="587.0" y="547" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <line x1="429" y1="556" x2="735" y2="556" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="572" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">userId</text>
+  <text x="726" y="571.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="490" y="561" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="502.0" y="571" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="518" y="561" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="534.0" y="571" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ5</text>
+  <rect x="429" y="580" width="306" height="24" fill="#F8FAFC"/>
+  <line x1="429" y1="580" x2="735" y2="580" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="596" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">emoji</text>
+  <text x="726" y="595.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar(16)</text>
+  <rect x="483" y="585" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="499.0" y="595" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ5</text>
+  <line x1="429" y1="604" x2="735" y2="604" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="620" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">createdAt</text>
+  <text x="726" y="619.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <rect x="429" y="628" width="306" height="23" rx="5" fill="#F1F5F9"/>
+  <rect x="429" y="628" width="306" height="8" fill="#F1F5F9"/>
+  <line x1="429" y1="628" x2="735" y2="628" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="438" y="643" fill="#475569" font-size="8.5" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ5: (messageId, userId, emoji) · IX: (messageId)</text>
+</g>
+<g id="table-MessageMention">
+  <rect x="428" y="712" width="308" height="128" rx="6" fill="#F8FAFC"/>
+  <rect x="428" y="712" width="308" height="128" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="428" y="712" width="308" height="32" rx="6" fill="#6366F1"/>
+  <rect x="428" y="728" width="308" height="16" fill="#6366F1"/>
+  <text x="440" y="732" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">MessageMention</text>
+  <rect x="652" y="720" width="76" height="16" rx="2" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><text x="690.0" y="731" fill="#FFFFFF" font-size="7.5" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MENSAJERÍA</text>
+  <line x1="429" y1="744" x2="735" y2="744" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="760" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">id</text>
+  <text x="726" y="759.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="462" y="749" width="24" height="14" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/><text x="474.0" y="759" fill="#92400E" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+  <rect x="429" y="768" width="306" height="24" fill="#F8FAFC"/>
+  <line x1="429" y1="768" x2="735" y2="768" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="784" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">messageId</text>
+  <text x="726" y="783.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="511" y="773" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="523.0" y="783" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="539" y="773" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="555.0" y="783" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ6</text>
+  <line x1="429" y1="792" x2="735" y2="792" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="440" y="808" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">mentionedUserId</text>
+  <text x="726" y="807.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="553" y="797" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="565.0" y="807" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="581" y="797" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="597.0" y="807" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ6</text>
+  <rect x="617" y="797" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="629.0" y="807" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <rect x="429" y="816" width="306" height="23" rx="5" fill="#F1F5F9"/>
+  <rect x="429" y="816" width="306" height="8" fill="#F1F5F9"/>
+  <line x1="429" y1="816" x2="735" y2="816" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="438" y="831" fill="#475569" font-size="8.5" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ6: (messageId, mentionedUserId) · IX: (mentionedUserId)</text>
+</g>
+<g id="table-WorkspaceMember">
+  <rect x="908" y="116" width="336" height="176" rx="6" fill="#F8FAFC"/>
+  <rect x="908" y="116" width="336" height="176" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="908" y="116" width="336" height="32" rx="6" fill="#0284C7"/>
+  <rect x="908" y="132" width="336" height="16" fill="#0284C7"/>
+  <text x="920" y="136" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">WorkspaceMember</text>
+  <rect x="1160" y="124" width="76" height="16" rx="2" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><text x="1198.0" y="135" fill="#FFFFFF" font-size="7.5" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WORKSPACES</text>
+  <line x1="909" y1="148" x2="1243" y2="148" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="164" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">id</text>
+  <text x="1234" y="163.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="942" y="153" width="24" height="14" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/><text x="954.0" y="163" fill="#92400E" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+  <rect x="909" y="172" width="334" height="24" fill="#F8FAFC"/>
+  <line x1="909" y1="172" x2="1243" y2="172" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="188" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">workspaceId</text>
+  <text x="1234" y="187.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="1005" y="177" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="1017.0" y="187" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="1033" y="177" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="1049.0" y="187" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ1</text>
+  <line x1="909" y1="196" x2="1243" y2="196" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="212" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">userId</text>
+  <text x="1234" y="211.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="970" y="201" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="982.0" y="211" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="998" y="201" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="1014.0" y="211" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ1</text>
+  <rect x="1034" y="201" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="1046.0" y="211" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <rect x="909" y="220" width="334" height="24" fill="#F8FAFC"/>
+  <line x1="909" y1="220" x2="1243" y2="220" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="236" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">role</text>
+  <text x="1234" y="235.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">WorkspaceRole</text>
+  <line x1="909" y1="244" x2="1243" y2="244" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="260" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">joinedAt</text>
+  <text x="1234" y="259.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <rect x="909" y="268" width="334" height="23" rx="5" fill="#F1F5F9"/>
+  <rect x="909" y="268" width="334" height="8" fill="#F1F5F9"/>
+  <line x1="909" y1="268" x2="1243" y2="268" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="918" y="283" fill="#475569" font-size="8.5" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ1: (workspaceId, userId) · IX: (userId)</text>
+</g>
+<g id="table-WorkspaceInvitation">
+  <rect x="908" y="320" width="336" height="320" rx="6" fill="#F8FAFC"/>
+  <rect x="908" y="320" width="336" height="320" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="908" y="320" width="336" height="32" rx="6" fill="#0284C7"/>
+  <rect x="908" y="336" width="336" height="16" fill="#0284C7"/>
+  <text x="920" y="340" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">WorkspaceInvitation</text>
+  <rect x="1160" y="328" width="76" height="16" rx="2" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><text x="1198.0" y="339" fill="#FFFFFF" font-size="7.5" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WORKSPACES</text>
+  <line x1="909" y1="352" x2="1243" y2="352" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="368" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">id</text>
+  <text x="1234" y="367.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="942" y="357" width="24" height="14" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/><text x="954.0" y="367" fill="#92400E" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+  <rect x="909" y="376" width="334" height="24" fill="#F8FAFC"/>
+  <line x1="909" y1="376" x2="1243" y2="376" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="392" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">workspaceId</text>
+  <text x="1234" y="391.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="1005" y="381" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="1017.0" y="391" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="1033" y="381" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="1045.0" y="391" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <line x1="909" y1="400" x2="1243" y2="400" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="416" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">invitedById</text>
+  <text x="1234" y="415.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="1005" y="405" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="1017.0" y="415" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="909" y="424" width="334" height="24" fill="#F8FAFC"/>
+  <line x1="909" y1="424" x2="1243" y2="424" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="440" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">type</text>
+  <text x="1234" y="439.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">InvitationType</text>
+  <line x1="909" y1="448" x2="1243" y2="448" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="464" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">email</text>
+  <text x="1234" y="463.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar?</text>
+  <rect x="909" y="472" width="334" height="24" fill="#F8FAFC"/>
+  <line x1="909" y1="472" x2="1243" y2="472" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="488" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">tokenHash</text>
+  <text x="1234" y="487.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar</text>
+  <rect x="991" y="477" width="24" height="14" rx="2" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.8"/><text x="1003.0" y="487" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+  <line x1="909" y1="496" x2="1243" y2="496" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="512" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">maxUses</text>
+  <text x="1234" y="511.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">int?</text>
+  <rect x="909" y="520" width="334" height="24" fill="#F8FAFC"/>
+  <line x1="909" y1="520" x2="1243" y2="520" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="536" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">usedCount</text>
+  <text x="1234" y="535.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">int</text>
+  <line x1="909" y1="544" x2="1243" y2="544" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="560" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">expiresAt</text>
+  <text x="1234" y="559.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <rect x="909" y="568" width="334" height="24" fill="#F8FAFC"/>
+  <line x1="909" y1="568" x2="1243" y2="568" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="584" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">revokedAt</text>
+  <text x="1234" y="583.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz?</text>
+  <line x1="909" y1="592" x2="1243" y2="592" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="608" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">createdAt</text>
+  <text x="1234" y="607.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <rect x="909" y="616" width="334" height="23" rx="5" fill="#F1F5F9"/>
+  <rect x="909" y="616" width="334" height="8" fill="#F1F5F9"/>
+  <line x1="909" y1="616" x2="1243" y2="616" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="918" y="631" fill="#475569" font-size="8.5" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">IX: (workspaceId)</text>
+</g>
+<g id="table-ConversationParticipant">
+  <rect x="908" y="688" width="336" height="176" rx="6" fill="#F8FAFC"/>
+  <rect x="908" y="688" width="336" height="176" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="908" y="688" width="336" height="32" rx="6" fill="#059669"/>
+  <rect x="908" y="704" width="336" height="16" fill="#059669"/>
+  <text x="920" y="708" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">ConversationParticipant</text>
+  <rect x="1192" y="696" width="44" height="16" rx="2" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><text x="1214.0" y="707" fill="#FFFFFF" font-size="7.5" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CHATS</text>
+  <line x1="909" y1="720" x2="1243" y2="720" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="736" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">id</text>
+  <text x="1234" y="735.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="942" y="725" width="24" height="14" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/><text x="954.0" y="735" fill="#92400E" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+  <rect x="909" y="744" width="334" height="24" fill="#F8FAFC"/>
+  <line x1="909" y1="744" x2="1243" y2="744" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="760" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">conversationId</text>
+  <text x="1234" y="759.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="1026" y="749" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="1038.0" y="759" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="1054" y="749" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="1070.0" y="759" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ3</text>
+  <line x1="909" y1="768" x2="1243" y2="768" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="784" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">userId</text>
+  <text x="1234" y="783.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="970" y="773" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="982.0" y="783" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="998" y="773" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="1014.0" y="783" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ3</text>
+  <rect x="1034" y="773" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="1046.0" y="783" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <rect x="909" y="792" width="334" height="24" fill="#F8FAFC"/>
+  <line x1="909" y1="792" x2="1243" y2="792" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="808" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">lastReadAt</text>
+  <text x="1234" y="807.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <line x1="909" y1="816" x2="1243" y2="816" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="920" y="832" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">joinedAt</text>
+  <text x="1234" y="831.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <rect x="909" y="840" width="334" height="23" rx="5" fill="#F1F5F9"/>
+  <rect x="909" y="840" width="334" height="8" fill="#F1F5F9"/>
+  <line x1="909" y1="840" x2="1243" y2="840" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="918" y="855" fill="#475569" font-size="8.5" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ3: (conversationId, userId) · IX: (userId)</text>
+</g>
+<g id="table-Workspace">
+  <rect x="1360" y="116" width="344" height="176" rx="6" fill="#F8FAFC"/>
+  <rect x="1360" y="116" width="344" height="176" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="1360" y="116" width="344" height="32" rx="6" fill="#0284C7"/>
+  <rect x="1360" y="132" width="344" height="16" fill="#0284C7"/>
+  <text x="1372" y="136" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Workspace</text>
+  <rect x="1620" y="124" width="76" height="16" rx="2" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><text x="1658.0" y="135" fill="#FFFFFF" font-size="7.5" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WORKSPACES</text>
+  <line x1="1361" y1="148" x2="1703" y2="148" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="164" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">id</text>
+  <text x="1694" y="163.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="1394" y="153" width="24" height="14" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/><text x="1406.0" y="163" fill="#92400E" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+  <rect x="1361" y="172" width="342" height="24" fill="#F8FAFC"/>
+  <line x1="1361" y1="172" x2="1703" y2="172" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="188" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">name</text>
+  <text x="1694" y="187.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar</text>
+  <line x1="1361" y1="196" x2="1703" y2="196" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="212" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">slug</text>
+  <text x="1694" y="211.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar</text>
+  <rect x="1408" y="201" width="24" height="14" rx="2" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.8"/><text x="1420.0" y="211" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+  <rect x="1361" y="220" width="342" height="24" fill="#F8FAFC"/>
+  <line x1="1361" y1="220" x2="1703" y2="220" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="236" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">createdBy</text>
+  <text x="1694" y="235.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid (auditoría, sin FK)</text>
+  <line x1="1361" y1="244" x2="1703" y2="244" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="260" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">createdAt</text>
+  <text x="1694" y="259.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <rect x="1361" y="268" width="342" height="24" fill="#F8FAFC"/>
+  <line x1="1361" y1="268" x2="1703" y2="268" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="284" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">updatedAt</text>
+  <text x="1694" y="283.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+</g>
+<g id="table-Conversation">
+  <rect x="1360" y="348" width="344" height="264" rx="6" fill="#F8FAFC"/>
+  <rect x="1360" y="348" width="344" height="264" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="1360" y="348" width="344" height="32" rx="6" fill="#059669"/>
+  <rect x="1360" y="364" width="344" height="16" fill="#059669"/>
+  <text x="1372" y="368" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Conversation</text>
+  <rect x="1652" y="356" width="44" height="16" rx="2" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><text x="1674.0" y="367" fill="#FFFFFF" font-size="7.5" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CHATS</text>
+  <line x1="1361" y1="380" x2="1703" y2="380" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="396" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">id</text>
+  <text x="1694" y="395.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="1394" y="385" width="24" height="14" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/><text x="1406.0" y="395" fill="#92400E" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+  <rect x="1361" y="404" width="342" height="24" fill="#F8FAFC"/>
+  <line x1="1361" y1="404" x2="1703" y2="404" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="420" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">workspaceId</text>
+  <text x="1694" y="419.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="1457" y="409" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="1469.0" y="419" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="1485" y="409" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="1501.0" y="419" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ2</text>
+  <rect x="1521" y="409" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="1533.0" y="419" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <line x1="1361" y1="428" x2="1703" y2="428" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="444" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">type</text>
+  <text x="1694" y="443.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">ConversationType</text>
+  <rect x="1361" y="452" width="342" height="24" fill="#F8FAFC"/>
+  <line x1="1361" y1="452" x2="1703" y2="452" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="468" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">name</text>
+  <text x="1694" y="467.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar? (opcional GROUP_DM)</text>
+  <line x1="1361" y1="476" x2="1703" y2="476" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="492" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">directPairKey</text>
+  <text x="1694" y="491.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">varchar? (&lt;minId&gt;:&lt;maxId&gt;)</text>
+  <rect x="1471" y="481" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="1487.0" y="491" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ2</text>
+  <rect x="1361" y="500" width="342" height="24" fill="#F8FAFC"/>
+  <line x1="1361" y1="500" x2="1703" y2="500" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="516" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">lastMessageAt</text>
+  <text x="1694" y="515.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz?</text>
+  <rect x="1471" y="505" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="1483.0" y="515" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <line x1="1361" y1="524" x2="1703" y2="524" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="540" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">createdAt</text>
+  <text x="1694" y="539.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <rect x="1361" y="548" width="342" height="24" fill="#F8FAFC"/>
+  <line x1="1361" y1="548" x2="1703" y2="548" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="564" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">updatedAt</text>
+  <text x="1694" y="563.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <rect x="1361" y="572" width="342" height="39" rx="5" fill="#F1F5F9"/>
+  <rect x="1361" y="572" width="342" height="8" fill="#F1F5F9"/>
+  <line x1="1361" y1="572" x2="1703" y2="572" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="1370" y="587" fill="#475569" font-size="8.5" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ2: (workspaceId, directPairKey)</text>
+  <text x="1370" y="603" fill="#475569" font-size="8.5" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">IX: (workspaceId, lastMessageAt DESC)</text>
+</g>
+<g id="table-Message">
+  <rect x="1360" y="664" width="344" height="312" rx="6" fill="#F8FAFC"/>
+  <rect x="1360" y="664" width="344" height="312" rx="6" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.5"/>
+  <rect x="1360" y="664" width="344" height="32" rx="6" fill="#6366F1"/>
+  <rect x="1360" y="680" width="344" height="16" fill="#6366F1"/>
+  <text x="1372" y="684" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Message</text>
+  <rect x="1584" y="672" width="112" height="16" rx="2" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><text x="1640.0" y="683" fill="#FFFFFF" font-size="7.5" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MENSAJERÍA · FTS</text>
+  <line x1="1361" y1="696" x2="1703" y2="696" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="712" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">id</text>
+  <text x="1694" y="711.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="1394" y="701" width="24" height="14" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/><text x="1406.0" y="711" fill="#92400E" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+  <rect x="1361" y="720" width="342" height="24" fill="#F8FAFC"/>
+  <line x1="1361" y1="720" x2="1703" y2="720" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="736" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">conversationId</text>
+  <text x="1694" y="735.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="1478" y="725" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="1490.0" y="735" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="1506" y="725" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="1522.0" y="735" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ4</text>
+  <rect x="1542" y="725" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="1554.0" y="735" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <line x1="1361" y1="744" x2="1703" y2="744" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="760" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">authorId</text>
+  <text x="1694" y="759.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+  <rect x="1436" y="749" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="1448.0" y="759" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="1464" y="749" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="1480.0" y="759" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ4</text>
+  <rect x="1500" y="749" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="1512.0" y="759" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <rect x="1361" y="768" width="342" height="24" fill="#F8FAFC"/>
+  <line x1="1361" y1="768" x2="1703" y2="768" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="784" fill="#0F172A" font-size="11" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">parentMessageId</text>
+  <text x="1694" y="783.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid? (hilo)</text>
+  <rect x="1485" y="773" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="1497.0" y="783" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+  <rect x="1513" y="773" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="1525.0" y="783" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <line x1="1361" y1="792" x2="1703" y2="792" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="808" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">clientMessageId</text>
+  <text x="1694" y="807.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">uuid (idemp.)</text>
+  <rect x="1485" y="797" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="1501.0" y="807" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ4</text>
+  <rect x="1361" y="816" width="342" height="24" fill="#F8FAFC"/>
+  <line x1="1361" y1="816" x2="1703" y2="816" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="832" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">content</text>
+  <text x="1694" y="831.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">text</text>
+  <line x1="1361" y1="840" x2="1703" y2="840" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="856" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">editedAt</text>
+  <text x="1694" y="855.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz?</text>
+  <rect x="1361" y="864" width="342" height="24" fill="#F8FAFC"/>
+  <line x1="1361" y1="864" x2="1703" y2="864" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="880" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">deletedAt</text>
+  <text x="1694" y="879.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz?</text>
+  <line x1="1361" y1="888" x2="1703" y2="888" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="904" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">createdAt</text>
+  <text x="1694" y="903.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">timestamptz</text>
+  <rect x="1443" y="893" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="1455.0" y="903" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+  <rect x="1361" y="912" width="342" height="24" fill="#F8FAFC"/>
+  <line x1="1361" y1="912" x2="1703" y2="912" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1372" y="928" fill="#1E293B" font-size="11" font-weight="500" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">search_vector</text>
+  <text x="1694" y="927.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">tsvector (STORED)</text>
+  <rect x="1471" y="917" width="32" height="14" rx="2" fill="#CCFBF1" stroke="#14B8A6" stroke-width="0.8"/><text x="1487.0" y="927" fill="#115E59" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">GIN</text>
+  <rect x="1361" y="936" width="342" height="39" rx="5" fill="#F1F5F9"/>
+  <rect x="1361" y="936" width="342" height="8" fill="#F1F5F9"/>
+  <line x1="1361" y1="936" x2="1703" y2="936" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="1370" y="951" fill="#475569" font-size="8.5" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ4: (conversationId, authorId, clientMessageId)</text>
+  <text x="1370" y="967" fill="#475569" font-size="8.5" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">IX: cursor (convId, parentId, createdAt DESC, id DESC)</text>
+</g>
+  </g>
+  <g id="enums-card">
+    <rect x="32" y="640" width="296" height="220" rx="6" fill="#F8FAFC"/>
+    <rect x="32" y="640" width="296" height="220" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="32" y="640" width="296" height="32" rx="6" fill="#334155"/>
+    <rect x="32" y="656" width="296" height="16" fill="#334155"/>
+    <text x="44" y="660" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Enums de Dominio (Prisma)</text>
+    <text x="44" y="694" fill="#0F172A" font-size="10.5" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">UserStatus</text>
+    <text x="44" y="708" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">AVAILABLE | AWAY | DND</text>
+    <line x1="44" y1="720" x2="316" y2="720" stroke="#E2E8F0" stroke-width="0.8"/>
+    <text x="44" y="736" fill="#0F172A" font-size="10.5" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">WorkspaceRole</text>
+    <text x="44" y="750" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">ADMIN | MEMBER</text>
+    <line x1="44" y1="762" x2="316" y2="762" stroke="#E2E8F0" stroke-width="0.8"/>
+    <text x="44" y="778" fill="#0F172A" font-size="10.5" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">ConversationType</text>
+    <text x="44" y="792" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">DIRECT | GROUP_DM</text>
+    <line x1="44" y1="804" x2="316" y2="804" stroke="#E2E8F0" stroke-width="0.8"/>
+    <text x="44" y="820" fill="#0F172A" font-size="10.5" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">InvitationType</text>
+    <text x="44" y="834" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">EMAIL | LINK</text>
+  </g>
+  <g id="pg16-summary-panel">
+    <rect x="32" y="940" width="1280" height="164" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="32" y="940" width="1280" height="32" rx="8" fill="#0F172A"/>
+    <rect x="32" y="956" width="1280" height="16" fill="#0F172A"/>
+    <text x="48" y="960" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Reglas Estructurales e Invariantes PostgreSQL 16 (SSOT)</text>
+    <text x="1296" y="960" fill="#38BDF8" font-size="9" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="end">RF-01..RF-05 · INV-01..INV-09</text>
+    <circle cx="52" cy="992" r="3.5" fill="#6366F1"/>
+    <text x="64" y="995.5" fill="#0F172A" font-size="10.5" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">GIN tsvector (RF-05):</text>
+    <text x="64" y="1009.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">Columna generada search_vector = to_tsvector('spanish', coalesce(content, '')) STORED + GIN.</text>
+    <circle cx="52" cy="1028" r="3.5" fill="#6366F1"/>
+    <text x="64" y="1031.5" fill="#0F172A" font-size="10.5" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Idempotencia (INV-06):</text>
+    <text x="64" y="1045.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ4 (conversationId, authorId, clientMessageId) impide duplicados tras reconexión OutboxQueue.</text>
+    <circle cx="52" cy="1064" r="3.5" fill="#6366F1"/>
+    <text x="64" y="1067.5" fill="#0F172A" font-size="10.5" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">DM 1:1 y Grupal (INV-02):</text>
+    <text x="64" y="1081.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ2 (workspaceId, directPairKey) garantiza DM único; GROUP_DM admite 3 a 8 participantes.</text>
+    <circle cx="692" cy="992" r="3.5" fill="#059669"/>
+    <text x="704" y="995.5" fill="#0F172A" font-size="10.5" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Paginación Cursor (INV-05):</text>
+    <text x="704" y="1009.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">IX (conversationId, parentMessageId, createdAt DESC, id DESC) + hilos prof. max = 1.</text>
+    <circle cx="692" cy="1028" r="3.5" fill="#059669"/>
+    <text x="704" y="1031.5" fill="#0F172A" font-size="10.5" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Privacidad y Autoría (INV-03/04):</text>
+    <text x="704" y="1045.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">Lectura/FTS/WS solo para ConversationParticipant; Message.authorId usa ON DELETE RESTRICT.</text>
+    <circle cx="692" cy="1064" r="3.5" fill="#0284C7"/>
+    <text x="704" y="1067.5" fill="#0F172A" font-size="10.5" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Seguridad y Auditoría:</text>
+    <text x="704" y="1081.5" fill="#475569" font-size="9" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">RefreshToken.familyId (anti-robo) revoca familia; Workspace.createdBy uuid sin FK rígida.</text>
+  </g>
+  <g id="uq-panel">
+    <rect x="1360" y="1004" width="448" height="100" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1376" y="1022" fill="#0F172A" font-size="10.5" font-weight="700" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Restricciones Únicas Compuestas (UQn)</text>
+    <text x="1376" y="1036" fill="#5B21B6" font-size="8" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ1</text>
+    <text x="1404" y="1036" fill="#475569" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">WorkspaceMember(workspaceId, userId)</text>
+    <text x="1376" y="1047" fill="#5B21B6" font-size="8" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ2</text>
+    <text x="1404" y="1047" fill="#475569" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">Conversation(workspaceId, directPairKey)</text>
+    <text x="1376" y="1058" fill="#5B21B6" font-size="8" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ3</text>
+    <text x="1404" y="1058" fill="#475569" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">ConversationParticipant(conversationId, userId)</text>
+    <text x="1376" y="1069" fill="#5B21B6" font-size="8" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ4</text>
+    <text x="1404" y="1069" fill="#475569" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">Message(conversationId, authorId, clientMessageId)</text>
+    <text x="1376" y="1080" fill="#5B21B6" font-size="8" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ5</text>
+    <text x="1404" y="1080" fill="#475569" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">MessageReaction(messageId, userId, emoji)</text>
+    <text x="1376" y="1091" fill="#5B21B6" font-size="8" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">UQ6</text>
+    <text x="1404" y="1091" fill="#475569" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace">MessageMention(messageId, mentionedUserId)</text>
+  </g>
+  <g id="legend">
+    <line x1="32" y1="1124" x2="1808" y2="1124" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="32" y="1148" fill="#475569" font-size="9" font-weight="700" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" letter-spacing="0.14em">LEYENDA</text>
+    <rect x="112" y="1137" width="24" height="14" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/><text x="124.0" y="1147" fill="#92400E" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+    <text x="144" y="1148" fill="#0F172A" font-size="10" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Clave primaria (UUID)</text>
+    <rect x="294" y="1137" width="24" height="14" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/><text x="306.0" y="1147" fill="#1E40AF" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+    <text x="326" y="1148" fill="#0F172A" font-size="10" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Clave foránea</text>
+    <rect x="428" y="1137" width="24" height="14" rx="2" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.8"/><text x="440.0" y="1147" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+    <text x="460" y="1148" fill="#0F172A" font-size="10" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Único simple</text>
+    <rect x="556" y="1137" width="32" height="14" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8"/><text x="572.0" y="1147" fill="#5B21B6" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">UQn</text>
+    <text x="596" y="1148" fill="#0F172A" font-size="10" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Único compuesto (UQ1..UQ6)</text>
+    <rect x="776" y="1137" width="24" height="14" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/><text x="788.0" y="1147" fill="#334155" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">IX</text>
+    <text x="808" y="1148" fill="#0F172A" font-size="10" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Índice B-Tree</text>
+    <rect x="910" y="1137" width="32" height="14" rx="2" fill="#CCFBF1" stroke="#14B8A6" stroke-width="0.8"/><text x="926.0" y="1147" fill="#115E59" font-size="8" font-weight="600" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle">GIN</text>
+    <text x="950" y="1148" fill="#0F172A" font-size="10" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Índice Full-Text tsvector</text>
+    <line x1="112" y1="1172" x2="156" y2="1172" stroke="#64748B" stroke-width="1.2" marker-start="url(#one-muted)" marker-end="url(#many-muted)"/>
+    <text x="166" y="1176" fill="#475569" font-size="9.5" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Relación 1 : N (ON DELETE CASCADE)</text>
+    <line x1="400" y1="1172" x2="444" y2="1172" stroke="#DC2626" stroke-width="1.4" marker-start="url(#one-restrict)" marker-end="url(#many-restrict)"/>
+    <text x="454" y="1176" fill="#DC2626" font-size="9.5" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">ON DELETE RESTRICT (autoría protegida)</text>
+    <line x1="720" y1="1172" x2="764" y2="1172" stroke="#6366F1" stroke-width="1.5" marker-start="url(#one-accent)" marker-end="url(#many-accent)"/>
+    <text x="774" y="1176" fill="#6366F1" font-size="9.5" font-weight="600" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Relación corregida: User (1) ──&lt; (N) MessageMention</text>
+    <rect x="1140" y="1166" width="12" height="12" rx="2" fill="#0F172A"/>
+    <text x="1158" y="1176" fill="#475569" font-size="9.5" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Auth / Identidad</text>
+    <rect x="1278" y="1166" width="12" height="12" rx="2" fill="#0284C7"/>
+    <text x="1296" y="1176" fill="#475569" font-size="9.5" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Workspaces</text>
+    <rect x="1380" y="1166" width="12" height="12" rx="2" fill="#059669"/>
+    <text x="1398" y="1176" fill="#475569" font-size="9.5" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Conversaciones</text>
+    <rect x="1506" y="1166" width="12" height="12" rx="2" fill="#6366F1"/>
+    <text x="1524" y="1176" fill="#475569" font-size="9.5" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Mensajería / FTS</text>
+  </g>
+</svg>
