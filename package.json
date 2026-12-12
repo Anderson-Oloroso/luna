@@ -1,0 +1,35 @@
+{
+  "name": "luna",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma de mensajería colaborativa en tiempo real para Web, Escritorio y Móvil",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.15.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "db:migrate": "pnpm --filter @luna/api prisma migrate deploy",
+    "db:seed": "pnpm --filter @luna/api prisma db seed",
+    "db:verify": "docker compose exec -T postgres psql -U luna -d luna_db -f /opt/luna/database/dql/03_verify.sql",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "argon2",
+      "esbuild",
+      "prisma"
+    ]
+  }
+}

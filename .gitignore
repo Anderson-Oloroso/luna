@@ -1,0 +1,28 @@
+# Dependencies & build outputs
+node_modules/
+.pnpm-store/
+.turbo/
+dist/
+build/
+coverage/
+uploads/
+
+# Environment & secrets
+.env
+.env.local
+.env.prod
+.env.*.local
+*.pem
+*.key
+
+# Logs & OS
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Expo / Mobile / Desktop
+.expo/
+apps/mobile/.expo/
+apps/desktop/release/
+apps/desktop/out/
