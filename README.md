@@ -61,6 +61,8 @@ Este repositorio cuenta con **10 documentos Markdown interconectados** diseñado
 | [`docs/AGENTS.md`](./docs/AGENTS.md) | Protocolo operativo, límites de acción y lista de verificación para agentes IA |
 | [`docs/SKILLS.md`](./docs/SKILLS.md) | Patrones de implementación reutilizables (endpoints con guards, eventos WS idempotentes, tests) |
 | [`docs/ROADMAP.md`](./docs/ROADMAP.md) | Plan de ejecución por fases: MVP local demostrable, despliegue público y evolución v2 |
+| [`docs/diagrams/luna-erd.svg`](./docs/diagrams/luna-erd.svg) | Diagrama Entidad-Relación profesional en SVG (11 tablas PostgreSQL 16 + índices) |
+| [`database/README.md`](./database/README.md) | Capa SQL nativa (`ddl/`, `dml/`, `dql/`) conectada al contenedor PostgreSQL 16 |
 
 ---
 
@@ -79,13 +81,24 @@ luna/
 │   ├── AGENTS.md                      # Protocolo operativo y guardrails para agentes de IA
 │   ├── SKILLS.md                      # Patrones técnicos y recetas reutilizables del repositorio
 │   ├── ROADMAP.md                     # Plan por fases: MVP local demostrable -> despliegue público -> v2
+│   ├── diagrams/
+│   │   └── luna-erd.svg               # Diagrama Entidad-Relación profesional (11 tablas PostgreSQL 16)
 │   └── assets/
 │       └── brand/
 │           ├── luna-logo.svg          # Logotipo vectorial completo (isotipo + wordmark 'luna')
 │           ├── luna-icon.svg          # Isotipo cuadrado (app icon, favicon, Electron/Expo icon)
 │           └── luna-logo.png          # Exportación raster 1024x1024 para README y documentación
+├── database/                          # Capa SQL nativa PostgreSQL 16 (DDL / DML / DQL) conectada a Docker
+│   ├── README.md                      # Guía de esquema, montaje automático y verificación SQL
+│   ├── ddl/
+│   │   └── 01_schema.sql              # Enums, 11 tablas, FKs, índices y search_vector GIN
+│   ├── dml/
+│   │   └── 02_seed.sql                # Carga semilla idempotente (2 workspaces, 5 usuarios, DMs, hilos)
+│   └── dql/
+│       └── 03_verify.sql              # Consultas de verificación de conteos, INV-01..INV-08 y FTS
 │
-│   # Estructura proyectada del monorepo (Fases 0–4 en develop / ramas feature/*)
+│   # Estructura del monorepo (Fase 0 activa + módulos Fases 1–4)
+├── .dockerignore                      # Exclusiones para builds Docker multi-stage
 ├── .env.example                       # Plantilla de variables de entorno (sin secretos reales)
 ├── .gitignore                         # Reglas de exclusión Git para monorepo Node/Expo/Electron
 ├── package.json                       # Scripts raíz del monorepo (dev, test, seed, sim:chat, build)
@@ -99,7 +112,8 @@ luna/
 │   │   └── Caddyfile                  # Reverse proxy TLS/WSS automático para despliegue público
 │   └── docker/
 │       ├── api.Dockerfile             # Build multi-stage Node.js 22 para apps/api
-│       └── web.Dockerfile             # Build multi-stage Vite + Nginx estático para apps/web
+│       ├── web.Dockerfile             # Build multi-stage Vite + Nginx estático para apps/web
+│       └── nginx.conf                 # Configuración SPA + proxy HTTP/WebSocket para web
 ├── packages/
 │   └── shared/                        # Código 100% compartido entre api, web, desktop y mobile
 │       ├── package.json

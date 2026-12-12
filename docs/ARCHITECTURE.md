@@ -63,6 +63,8 @@ La estrategia de reutilización alcanza **~95% entre Web y Escritorio** y **~45�
 
 ### 3.1 Diagrama Entidad-Relación (ERD)
 
+![Diagrama Entidad-Relación de luna (PostgreSQL 16 + Prisma ORM)](./diagrams/luna-erd.svg)
+
 ```text
 User 1---* RefreshToken
 User 1---* PasswordResetToken
@@ -421,13 +423,20 @@ luna/
 │   ├── AGENTS.md                      # Protocolo operativo y guardrails para agentes de IA
 │   ├── SKILLS.md                      # Patrones técnicos y recetas reutilizables del repositorio
 │   ├── ROADMAP.md                     # Plan por fases: MVP local demostrable -> despliegue público -> v2
+│   ├── diagrams/
+│   │   └── luna-erd.svg               # Diagrama Entidad-Relación profesional (11 tablas PostgreSQL 16)
 │   └── assets/
 │       └── brand/
 │           ├── luna-logo.svg          # Logotipo vectorial completo (isotipo + wordmark 'luna')
 │           ├── luna-icon.svg          # Isotipo cuadrado (app icon, favicon, Electron/Expo icon)
 │           └── luna-logo.png          # Exportación raster 1024x1024 para README y documentación
+├── database/                          # Capa SQL nativa PostgreSQL 16 (DDL / DML / DQL) conectada a Docker
+│   ├── README.md                      # Guía de esquema, montaje automático y verificación SQL
+│   ├── ddl/01_schema.sql              # Enums, 11 tablas, FKs, índices y search_vector GIN
+│   ├── dml/02_seed.sql                # Carga semilla idempotente (2 workspaces, 5 usuarios, DMs, hilos)
+│   └── dql/03_verify.sql              # Consultas de verificación de conteos, INV-01..INV-08 y FTS
 │
-│   # Estructura proyectada del monorepo (Fases 0–4)
+│   # Estructura del monorepo (Fase 0 activa + módulos Fases 1–4)
 ├── .env.example                       # Plantilla de variables de entorno (sin secretos reales)
 ├── .gitignore                         # Reglas de exclusión Git para monorepo Node/Expo/Electron
 ├── package.json                       # Scripts raíz del monorepo (dev, test, seed, sim:chat, build)

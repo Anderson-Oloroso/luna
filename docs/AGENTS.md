@@ -21,14 +21,16 @@ El agente debe respetar estrictamente esta estructura y **nunca** crear carpetas
 
 ```text
 luna/
-├── README.md            (Único archivo en la raíz)
+├── README.md            (Único archivo Markdown en la raíz)
 ├── docs/
 │   ├── IA_CONTENT.md, ARCHITECTURE.md, STACK_TECH.md, SECURITY.md
 │   ├── DECISIONS.md, TASK.md, AGENTS.md, SKILLS.md, ROADMAP.md
+│   ├── diagrams/        (luna-erd.svg — diagrama ER PostgreSQL 16)
 │   └── assets/brand/    (luna-logo.svg, luna-icon.svg, luna-logo.png)
-├── .env.example, .gitignore, package.json, pnpm-workspace.yaml, turbo.json, tsconfig.base.json
+├── database/            (README.md, ddl/01_schema.sql, dml/02_seed.sql, dql/03_verify.sql)
+├── .env.example, .gitignore, .dockerignore, package.json, pnpm-workspace.yaml, turbo.json, tsconfig.base.json
 ├── docker-compose.yml, docker-compose.prod.yml
-├── infra/               (caddy/Caddyfile, docker/api.Dockerfile, docker/web.Dockerfile)
+├── infra/               (caddy/Caddyfile, docker/api.Dockerfile, docker/web.Dockerfile, docker/nginx.conf)
 ├── packages/shared/     (types, schemas, markdown/parser, offline/outbox-queue, realtime/socket-client)
 ├── apps/api/            (prisma/, src/config|middlewares|modules|realtime|providers|utils, tests/)
 ├── apps/web/            (React 19 + Vite + Tailwind + Zustand + TanStack Query)
