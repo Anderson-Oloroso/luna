@@ -1,0 +1,10 @@
+# Reverse proxy HTTPS/WSS automático para despliegue público de luna
+{$APP_DOMAIN:app.localhost} {
+	encode gzip zstd
+	reverse_proxy web:80
+}
+
+{$API_DOMAIN:api.localhost} {
+	encode gzip zstd
+	reverse_proxy api:3000
+}

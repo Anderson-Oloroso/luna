@@ -1,0 +1,86 @@
+name: luna-prod
+
+networks:
+  luna_net:
+    name: luna_net
+    driver: bridge
+
+volumes:
+  luna_pg_data:
+  luna_uploads:
+  luna_caddy_data:
+  luna_caddy_config:
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    networks:
+      - luna_net
+    env_file: .env.prod
+    volumes:
+      - luna_pg_data:/var/lib/postgresql/data
+      - ./database/ddl/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-luna} -d $${POSTGRES_DB:-luna_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    networks:
+      - luna_net
+    command: ["redis-server", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+    restart: unless-stopped
+    networks:
+      - luna_net
+    env_file: .env.prod
+    environment:
+      NODE_ENV: production
+    volumes:
+      - luna_uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-https://api.tu-dominio.com}
+    restart: unless-stopped
+    networks:
+      - luna_net
+    depends_on:
+      - api
+
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    networks:
+      - luna_net
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - luna_caddy_data:/data
+      - luna_caddy_config:/config
+    depends_on:
+      - api
+      - web
